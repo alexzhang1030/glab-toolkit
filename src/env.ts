@@ -1,5 +1,4 @@
-import * as process from 'node:process'
-import { setFailed } from '@actions/core'
+import process from 'node:process'
 
 let isGitlabTokenValidated = false
 
@@ -19,7 +18,8 @@ export const env = {
     if (!isGitlabTokenValidated) {
       isGitlabTokenValidated = true
       if (!process.env.GITLAB_TOKEN) {
-        setFailed('Please add the `GITLAB_TOKEN` env')
+        process.exitCode = 1
+        console.error('Please add the `GITLAB_TOKEN` env')
       }
     }
     return process.env.GITLAB_TOKEN!
