@@ -4,7 +4,6 @@ import type {
 } from 'global-agent'
 import type { Buffer } from 'node:buffer'
 import * as process from 'node:process'
-import { getInput } from '@actions/core'
 import { exec } from '@actions/exec'
 import { Gitlab } from '@gitbeaker/rest'
 import {
@@ -46,10 +45,12 @@ export async function execWithOutput(
   }
 }
 
-export const getOptionalInput = (name: string) => getInput(name) || undefined
+export function getOptionalInput(name: string) {
+  return process.env[`INPUT_${name.replace(/ /g, '_').toUpperCase()}`]?.trim() || undefined
+}
 
 export function getInputOrThrow(name: string) {
-  const value = getInput(name)
+  const value = getOptionalInput(name)
   if (!value) {
     throw new Error(`Env ${name} is required`)
   }
